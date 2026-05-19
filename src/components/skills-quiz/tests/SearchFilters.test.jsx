@@ -10,7 +10,6 @@ import {
   CURRENT_JOB_FACET,
   DESIRED_JOB_FACET,
   DROPDOWN_OPTION_GET_PROMOTED,
-  INDUSTRY_FACET,
 } from '../constants';
 import SkillsQuizStepper from '../SkillsQuizStepper';
 import { useAlgoliaSearch, useEnterpriseCustomer } from '../../app/data';
@@ -34,7 +33,7 @@ const defaultAppState = {
   authenticatedUser: mockAuthenticatedUser,
 };
 
-const facetsToTest = [DESIRED_JOB_FACET, INDUSTRY_FACET, CURRENT_JOB_FACET];
+const facetsToTest = [DESIRED_JOB_FACET, CURRENT_JOB_FACET];
 
 const mockAlgoliaSearch = {
   searchClient: {
@@ -74,6 +73,7 @@ describe('<SearchFilters />', () => {
       facetsToTest.forEach((filter) => {
         expect(screen.getByText(filter.title)).toBeInTheDocument();
       });
+      expect(screen.getByText('Industry I belong to')).toBeInTheDocument();
     });
   });
 });
